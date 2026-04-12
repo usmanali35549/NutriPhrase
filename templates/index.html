@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10B981">
+  <link rel="manifest" href="/static/manifest.json">
+  <title>NutriPlus — Smart Nutrition For You</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              200: '#A7F3D0',
+              300: '#6EE7B7',
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065F46',
+              900: '#064E3B',
+              950: '#022C22'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif']
+          },
+          letterSpacing: { tight: '-0.02em', tighter: '-0.04em' }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
+    @keyframes pulse-ring { 0% { transform:scale(0.8); opacity:1; } 100% { transform:scale(2); opacity:0; } }
+    @keyframes grain { 0%,100%{transform:translate(0,0)} 10%{transform:translate(-5%,-10%)} 30%{transform:translate(3%,-15%)} 50%{transform:translate(12%,9%)} 70%{transform:translate(9%,4%)} 90%{transform:translate(-1%,7%)} }
+    .anim-up { animation: fadeInUp 0.8s ease-out forwards; }
+    .anim-up-d1 { animation: fadeInUp 0.8s ease-out 0.15s forwards; opacity:0; }
+    .anim-up-d2 { animation: fadeInUp 0.8s ease-out 0.3s forwards; opacity:0; }
+    .anim-up-d3 { animation: fadeInUp 0.8s ease-out 0.45s forwards; opacity:0; }
+    .anim-float { animation: float 6s ease-in-out infinite; }
+    .grain::after { content:''; position:absolute; inset:-50%; width:200%; height:200%; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); animation:grain 8s steps(10) infinite; pointer-events:none; z-index:1; }
+    .glass { background:rgba(255,255,255,0.85); backdrop-filter:blur(16px); border-bottom:1px solid rgba(5,150,105,0.08); }
+    .btn-p { background:#059669; transition:all .2s; }
+    .btn-p:hover { background:#047857; transform:scale(1.05); box-shadow:0 10px 30px -5px rgba(5,150,105,0.4); }
+    .btn-o { border:2px solid rgba(255,255,255,0.4); transition:all .2s; }
+    .btn-o:hover { border-color:#fff; background:rgba(255,255,255,0.1); transform:scale(1.05); }
+    .scroll-r { opacity:0; transform:translateY(30px); transition:all .8s ease-out; }
+    .scroll-r.vis { opacity:1; transform:translateY(0); }
+    .card-h:hover { transform:translateY(-6px); box-shadow:0 25px 50px -12px rgba(5,150,105,0.15); }
+    html { scroll-behavior:smooth; }
+  </style>
+</head>
+<body class="bg-white text-gray-800 font-sans antialiased">
+  <!-- Nav -->
+  <nav class="glass fixed top-0 left-0 right-0 z-50 h-20">
+    <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center">
+          <span class="iconify text-white text-lg" data-icon="mdi:leaf"></span>
+        </div>
+        <span class="font-display font-bold text-xl tracking-tight">Nutri<span class="text-brand-600">Plus</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="/" class="text-sm font-medium text-brand-600">Home</a>
+        <a href="/nutriplus" class="text-sm font-medium text-gray-500 hover:text-brand-600 transition-colors">Analyze</a>
+        <a href="/recipes" class="text-sm font-medium text-gray-500 hover:text-brand-600 transition-colors">Recipes</a>
+      </div>
+      <a href="/nutriplus" class="btn-p text-white text-sm font-semibold px-5 py-2.5 rounded-xl hidden sm:inline-flex items-center gap-2">
+        Get Started <span class="iconify" data-icon="mdi:arrow-right"></span>
+      </a>
+    </div>
+  </nav>
+  <!-- Hero -->
+  <section class="relative min-h-screen flex items-center overflow-hidden grain">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=2070&auto=format&fit=crop" alt="Healthy food" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-950/75 to-brand-950/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-950/60 via-transparent to-transparent"></div>
+    </div>
+    <div class="absolute top-32 right-20 w-72 h-72 bg-brand-400/10 rounded-full blur-3xl"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20 w-full">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="anim-up">
+            <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 rounded-full px-4 py-1.5 mb-8">
+              <span class="w-2 h-2 bg-brand-400 rounded-full animate-pulse"></span>
+              <span class="text-xs font-semibold text-brand-200 uppercase tracking-widest">AI-Powered Nutrition</span>
+            </span>
+          </div>
+          <h1 class="anim-up-d1 font-display text-5xl md:text-7xl font-bold text-white leading-[1.05] tracking-tighter mb-6">
+            Eat Smart,<br><span class="text-brand-400">Live Better</span>
+          </h1>
+          <p class="anim-up-d2 text-lg text-brand-100/70 leading-relaxed max-w-md mb-10">
+            Write what you eat, tell us your goals — NutriPlus analyzes your diet and recommends personalized, healthy recipes instantly.
+          </p>
+          <div class="anim-up-d3 flex flex-wrap gap-4">
+            <a href="/nutriplus" class="btn-p text-white font-semibold px-8 py-4 rounded-xl inline-flex items-center gap-2 text-base">
+              Analyze My Diet <span class="iconify text-lg" data-icon="mdi:arrow-right"></span>
+            </a>
+            <a href="/recipes" class="btn-o text-white font-semibold px-8 py-4 rounded-xl inline-flex items-center gap-2 text-base">
+              Browse Recipes
+            </a>
+          </div>
+          <div class="mt-14 flex gap-10">
+            <div><div class="font-display text-3xl font-bold text-white">500+</div><div class="text-sm text-brand-300 mt-1">Recipes</div></div>
+            <div><div class="font-display text-3xl font-bold text-white">NLP</div><div class="text-sm text-brand-300 mt-1">Powered</div></div>
+            <div><div class="font-display text-3xl font-bold text-white">Free</div><div class="text-sm text-brand-300 mt-1">To Use</div></div>
+          </div>
+        </div>
+        <div class="hidden md:flex justify-center relative">
+          <div class="relative anim-float">
+            <div class="w-80 h-80 rounded-full overflow-hidden shadow-2xl border-4 border-white/10">
+              <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" alt="Fresh salad" class="w-full h-full object-cover">
+            </div>
+            <div class="absolute -top-6 -right-6 w-16 h-16 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center shadow-lg">
+              <span class="iconify text-3xl text-brand-300" data-icon="mdi:food-apple"></span>
+            </div>
+            <div class="absolute -bottom-4 -left-8 w-20 h-20 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg">
+              <span class="iconify text-4xl text-brand-200" data-icon="mdi:heart-pulse"></span>
+            </div>
+            <div class="absolute top-1/2 -right-14 w-14 h-14 bg-brand-500/20 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-lg">
+              <span class="iconify text-2xl text-brand-200" data-icon="mdi:brain"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
+      <span class="text-xs text-brand-300/60 uppercase tracking-widest">Scroll</span>
+      <div class="w-6 h-10 border-2 border-brand-300/30 rounded-full flex justify-center pt-2">
+        <div class="w-1.5 h-3 bg-brand-300/60 rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+  <!-- How It Works -->
+  <section class="py-24 px-6 bg-gray-50">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 scroll-r">
+        <span class="inline-flex items-center gap-2 bg-brand-100 rounded-full px-4 py-1.5 mb-6">
+          <span class="iconify text-brand-600" data-icon="mdi:cog-outline"></span>
+          <span class="text-xs font-semibold text-brand-700 uppercase tracking-widest">How It Works</span>
+        </span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4">Three Simple Steps</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="scroll-r bg-white rounded-2xl p-8 border border-gray-100 card-h transition-all duration-300 text-center">
+          <div class="w-16 h-16 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <span class="iconify text-3xl text-brand-600" data-icon="mdi:pencil-outline"></span>
+          </div>
+          <div class="font-display text-brand-400 font-bold text-sm uppercase tracking-widest mb-3">Step 1</div>
+          <h3 class="font-display font-bold text-xl mb-3">Write Your Journal</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Describe what you ate today, your health goals (weight loss, muscle gain), and any conditions like thyroid or diabetes.</p>
+        </div>
+        <div class="scroll-r bg-white rounded-2xl p-8 border border-gray-100 card-h transition-all duration-300 text-center">
+          <div class="w-16 h-16 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <span class="iconify text-3xl text-brand-600" data-icon="mdi:brain"></span>
+          </div>
+          <div class="font-display text-brand-400 font-bold text-sm uppercase tracking-widest mb-3">Step 2</div>
+          <h3 class="font-display font-bold text-xl mb-3">AI Analyzes</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Our NLP engine extracts goals, ingredients, and health conditions — then scores your diet and finds the best recipes.</p>
+        </div>
+        <div class="scroll-r bg-white rounded-2xl p-8 border border-gray-100 card-h transition-all duration-300 text-center">
+          <div class="w-16 h-16 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <span class="iconify text-3xl text-brand-600" data-icon="mdi:food-fork-drink"></span>
+          </div>
+          <div class="font-display text-brand-400 font-bold text-sm uppercase tracking-widest mb-3">Step 3</div>
+          <h3 class="font-display font-bold text-xl mb-3">Get Recommendations</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Receive personalized recipes ranked by nutrition, a health score, smart suggestions, and condition-specific food tips.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Features -->
+  <section class="py-24 px-6 bg-brand-950 relative overflow-hidden grain">
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-950 via-brand-900 to-brand-950"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="text-center mb-16 scroll-r">
+        <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 rounded-full px-4 py-1.5 mb-6">
+          <span class="iconify text-brand-300" data-icon="mdi:star-four-points"></span>
+          <span class="text-xs font-semibold text-brand-200 uppercase tracking-widest">Features</span>
+        </span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white tracking-tight">Why NutriPlus?</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="scroll-r bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 card-h transition-all duration-300">
+          <span class="iconify text-3xl text-brand-400 mb-4 block" data-icon="mdi:text-box-search-outline"></span>
+          <h4 class="font-display font-bold text-white mb-2">NLP Understanding</h4>
+          <p class="text-brand-200/50 text-sm leading-relaxed">Understands natural language — write casually, we get it.</p>
+        </div>
+        <div class="scroll-r bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 card-h transition-all duration-300">
+          <span class="iconify text-3xl text-brand-400 mb-4 block" data-icon="mdi:shield-check-outline"></span>
+          <h4 class="font-display font-bold text-white mb-2">Condition Aware</h4>
+          <p class="text-brand-200/50 text-sm leading-relaxed">Detects thyroid, diabetes and recommends safe foods.</p>
+        </div>
+        <div class="scroll-r bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 card-h transition-all duration-300">
+          <span class="iconify text-3xl text-brand-400 mb-4 block" data-icon="mdi:chart-donut"></span>
+          <h4 class="font-display font-bold text-white mb-2">Health Scoring</h4>
+          <p class="text-brand-200/50 text-sm leading-relaxed">Get a numerical health score with actionable suggestions.</p>
+        </div>
+        <div class="scroll-r bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 card-h transition-all duration-300">
+          <span class="iconify text-3xl text-brand-400 mb-4 block" data-icon="mdi:history"></span>
+          <h4 class="font-display font-bold text-white mb-2">History Tracking</h4>
+          <p class="text-brand-200/50 text-sm leading-relaxed">All past analyses saved for review and comparison.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CTA -->
+  <section class="py-24 px-6 bg-white">
+    <div class="max-w-3xl mx-auto text-center scroll-r">
+      <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-6">Ready to Eat Smarter?</h2>
+      <p class="text-gray-500 text-lg mb-10 max-w-xl mx-auto">Start your journey to better nutrition. It takes just one sentence about what you ate today.</p>
+      <a href="/nutriplus" class="btn-p text-white font-semibold px-10 py-4 rounded-xl inline-flex items-center gap-2 text-lg">
+        Start Analyzing <span class="iconify text-xl" data-icon="mdi:arrow-right"></span>
+      </a>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer class="bg-brand-950 py-12 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center">
+          <span class="iconify text-white text-sm" data-icon="mdi:leaf"></span>
+        </div>
+        <span class="font-display font-bold text-white">NutriPlus</span>
+      </a>
+      <div class="flex gap-6">
+        <a href="/" class="text-brand-300/40 hover:text-brand-300 text-sm transition-colors">Home</a>
+        <a href="/nutriplus" class="text-brand-300/40 hover:text-brand-300 text-sm transition-colors">Analyze</a>
+        <a href="/recipes" class="text-brand-300/40 hover:text-brand-300 text-sm transition-colors">Recipes</a>
+      </div>
+      <p class="text-brand-300/30 text-sm">&copy; 2024 NutriPlus</p>
+    </div>
+  </footer>
+  <script>
+    const obs = new IntersectionObserver((e) => { e.forEach((el,i) => { if(el.isIntersecting) { setTimeout(() => el.target.classList.add('vis'), i*80); obs.unobserve(el.target); } }); }, { threshold:0.1 });
+    document.querySelectorAll('.scroll-r').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
